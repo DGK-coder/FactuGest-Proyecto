@@ -44,4 +44,5 @@ Desde una terminal con JDK y Android SDK configurados:
 .\gradlew.bat :app:assembleDebug
 ```
 
-Dependencia de navegación: [Navigation Compose](https://developer.android.com/develop/ui/compose/navigation).
+`FactuGestDestination` es un `enum` porque las pestañas son fijas y `rememberSaveable` guarda la selección.
+`rememberNavBackStack` sí requiere claves con `@Serializable`. [Navigation 3](https://developer.android.com/guide/navigation/navigation-3/save-state)
