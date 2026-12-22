@@ -21,9 +21,14 @@ import java.time.LocalDate
 
 class FakeInvoiceRepositoryTest {
     private val products = FakeProductRepository()
-    private fun repositoryWith(catalog: ProductRepository) = FakeInvoiceRepository(
-        FakeClientRepository(), catalog, FakeUserRepository(), CalculateDocumentTotals()
-    )
+    private fun repositoryWith(catalog: ProductRepository): FakeInvoiceRepository {
+        val clients = FakeClientRepository()
+        val users = FakeUserRepository()
+        return FakeInvoiceRepository(
+            clients, catalog, users, CalculateDocumentTotals(),
+            FakeDeliveryNoteRepository(clients, catalog, users)
+        )
+    }
 
     private val repository = repositoryWith(products)
     private val input = InvoiceInput(
