@@ -3,6 +3,7 @@ package com.example.factugest.data.fake
 import com.example.factugest.domain.model.Product
 import com.example.factugest.domain.model.ProductInput
 import com.example.factugest.domain.repository.ProductRepository
+import com.example.factugest.domain.validation.validateDecimal
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -190,17 +191,6 @@ class FakeProductRepository : ProductRepository {
     private fun validateLength(field: String, value: String, maxLength: Int) {
         require(value.codePointCount(0, value.length) <= maxLength) {
             "$field no puede superar los $maxLength caracteres."
-        }
-    }
-
-    private fun validateDecimal(field: String, value: BigDecimal, precision: Int, scale: Int) {
-        require(value.signum() >= 0) { "$field no puede ser negativo." }
-        require(value.scale() <= scale) { "$field admite como máximo $scale decimales." }
-
-        // DECIMAL reserva parte de la precisión para las cifras decimales.
-        val integerDigits = precision - scale
-        require(value < BigDecimal.TEN.pow(integerDigits)) {
-            "$field admite como máximo $integerDigits cifras enteras."
         }
     }
 }

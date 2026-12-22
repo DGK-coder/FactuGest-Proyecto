@@ -14,6 +14,7 @@ import com.example.factugest.domain.repository.InvoiceRepository
 import com.example.factugest.domain.repository.ProductRepository
 import com.example.factugest.domain.repository.UserRepository
 import com.example.factugest.domain.usecase.CalculateDocumentTotals
+import com.example.factugest.domain.validation.validateDecimal
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -148,9 +149,9 @@ class FakeInvoiceRepository(
             require(line.quantity.signum() > 0) {
                 "La cantidad de la línea $lineNumber debe ser mayor que cero."
             }
-            validateDecimal("La cantidad de la línea $lineNumber", line.quantity, 10, 3)
-            validateDecimal("El precio unitario de la línea $lineNumber", line.unitPrice, 10, 2)
-            validateDecimal("El IVA de la línea $lineNumber", line.vatRate, 5, 2)
+            validateInvoiceDecimal("La cantidad de la línea $lineNumber", line.quantity, 10, 3)
+            validateInvoiceDecimal("El precio unitario de la línea $lineNumber", line.unitPrice, 10, 2)
+            validateInvoiceDecimal("El IVA de la línea $lineNumber", line.vatRate, 5, 2)
 
             InvoiceLine(
                 invoiceId = nextId,
@@ -165,9 +166,9 @@ class FakeInvoiceRepository(
         val totals = calculateDocumentTotals(savedLines.map {
             CalculateDocumentTotals.Line(it.quantity, it.unitPrice, it.vatRate)
         })
-        validateDecimal("La base imponible", totals.taxableBase, 12, 2)
-        validateDecimal("El IVA total", totals.totalVat, 12, 2)
-        validateDecimal("El total de la factura", totals.total, 12, 2)
+        validateInvoiceDecimal("La base imponible", totals.taxableBase, 12, 2)
+        validateInvoiceDecimal("El IVA total", totals.totalVat, 12, 2)
+        validateInvoiceDecimal("El total de la factura", totals.total, 12, 2)
 
         val invoice = Invoice(
             id = nextId,
@@ -186,12 +187,7 @@ class FakeInvoiceRepository(
         return invoice
     }
 
-    private fun validateDecimal(field: String, value: BigDecimal, precision: Int, scale: Int) {
-        require(value.signum() >= 0) { "$field no admite valores negativos." }
-        require(value.scale() <= scale) { "$field admite como máximo $scale decimales." }
-        val integerDigits = precision - scale
-        require(value < BigDecimal.TEN.pow(integerDigits)) {
-            "$field admite como máximo $integerDigits cifras enteras."
-        }
+    private fun validateInvoiceDecimal(field: String, value: BigDecimal, precision: Int, scale: Int) {
+        validateDecimal(field, value, precision, scale, negativeMessage = "$field no admite valores negativos.")
     }
 }

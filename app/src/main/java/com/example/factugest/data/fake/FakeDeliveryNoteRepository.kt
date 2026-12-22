@@ -10,13 +10,13 @@ import com.example.factugest.domain.repository.DeliveryNoteRepository
 import com.example.factugest.domain.repository.ProductRepository
 import com.example.factugest.domain.repository.UserRepository
 import com.example.factugest.domain.usecase.CalculateDocumentTotals
+import com.example.factugest.domain.validation.validateDecimal
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import java.math.BigDecimal
 
 class FakeDeliveryNoteRepository(
     private val clientRepository: ClientRepository,
@@ -83,9 +83,9 @@ class FakeDeliveryNoteRepository(
                 require(line.quantity.signum() > 0) {
                     "La cantidad de la línea $lineNumber debe ser mayor que cero."
                 }
-                validateDecimal("La cantidad", line.quantity, 10, 3, lineNumber)
-                validateDecimal("El precio unitario", product.price, 10, 2, lineNumber)
-                validateDecimal("El IVA", product.vatRate, 5, 2, lineNumber)
+                validateDecimal("La cantidad de la línea $lineNumber", line.quantity, 10, 3)
+                validateDecimal("El precio unitario de la línea $lineNumber", product.price, 10, 2)
+                validateDecimal("El IVA de la línea $lineNumber", product.vatRate, 5, 2)
 
                 DeliveryNoteLine(
                     deliveryNoteId = nextId,
@@ -101,20 +101,4 @@ class FakeDeliveryNoteRepository(
             records.update { it + StoredDeliveryNote(note, savedLines) }
             note
         }
-
-    private fun validateDecimal(
-        field: String,
-        value: BigDecimal,
-        precision: Int,
-        scale: Int,
-        lineNumber: Int
-    ) {
-        val label = "$field de la línea $lineNumber"
-        require(value.signum() >= 0) { "$label no puede ser negativo." }
-        require(value.scale() <= scale) { "$label admite como máximo $scale decimales." }
-        val integerDigits = precision - scale
-        require(value < BigDecimal.TEN.pow(integerDigits)) {
-            "$label admite como máximo $integerDigits cifras enteras."
-        }
-    }
 }
