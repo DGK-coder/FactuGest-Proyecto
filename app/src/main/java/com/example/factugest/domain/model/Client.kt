@@ -5,8 +5,8 @@ data class Client (
     val name: String,
     val taxId: String,
     val address: String,
-    val postalCode: String,
-    val city: String,
+    val postalCode: String?,
+    val city: String?,
     val phone: String?,
     val email: String?
 )
