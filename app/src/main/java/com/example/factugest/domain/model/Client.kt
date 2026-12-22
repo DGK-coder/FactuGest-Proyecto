@@ -1,7 +1,7 @@
 package com.example.factugest.domain.model
 
 data class Client (
-    val id: Long,
+    val id: Int,
     val name: String,
     val taxId: String,
     val address: String,
