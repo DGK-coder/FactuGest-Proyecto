@@ -9,7 +9,7 @@ import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
 import com.example.factugest.ui.screens.clients.ClientsScreen
 import com.example.factugest.ui.screens.home.HomeScreen
-import com.example.factugest.ui.screens.invoices.InvoicesScreen
+import com.example.factugest.ui.screens.documents.InvoicesScreen
 import com.example.factugest.ui.screens.settings.SettingsScreen
 
 @Composable

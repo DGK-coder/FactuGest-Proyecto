@@ -1,4 +1,4 @@
-package com.example.factugest.ui.screens.invoices
+package com.example.factugest.ui.screens.documents
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
