@@ -4,10 +4,12 @@ import com.example.factugest.domain.model.DeliveryNote
 import com.example.factugest.domain.model.DeliveryNoteInput
 import com.example.factugest.domain.model.DeliveryNoteLine
 import com.example.factugest.domain.model.DeliveryNoteStatus
+import com.example.factugest.domain.model.DocumentTotals
 import com.example.factugest.domain.repository.ClientRepository
 import com.example.factugest.domain.repository.DeliveryNoteRepository
 import com.example.factugest.domain.repository.ProductRepository
 import com.example.factugest.domain.repository.UserRepository
+import com.example.factugest.domain.usecase.CalculateDocumentTotals
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -19,7 +21,8 @@ import java.math.BigDecimal
 class FakeDeliveryNoteRepository(
     private val clientRepository: ClientRepository,
     private val productRepository: ProductRepository,
-    private val userRepository: UserRepository
+    private val userRepository: UserRepository,
+    private val calculateDocumentTotals: CalculateDocumentTotals
 ) : DeliveryNoteRepository {
     // La cabecera y sus líneas forman un único registro en memoria.
     private data class StoredDeliveryNote(
@@ -40,6 +43,14 @@ class FakeDeliveryNoteRepository(
     override suspend fun getDeliveryNoteLines(deliveryNoteId: Int): List<DeliveryNoteLine> {
         val record = records.value.find { it.note.id == deliveryNoteId }
         return record?.lines?.toList().orEmpty()
+    }
+
+    override suspend fun getDeliveryNoteTotals(deliveryNoteId: Int): DocumentTotals? {
+        val record = records.value.find { it.note.id == deliveryNoteId } ?: return null
+        // Usamos las líneas guardadas aunque el catálogo haya cambiado.
+        return calculateDocumentTotals(record.lines.map {
+            CalculateDocumentTotals.Line(it.quantity, it.unitPrice, it.vatRate)
+        })
     }
 
     override suspend fun createDeliveryNote(input: DeliveryNoteInput): DeliveryNote =

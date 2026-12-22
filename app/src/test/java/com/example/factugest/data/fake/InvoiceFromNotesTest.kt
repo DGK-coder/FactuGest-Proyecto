@@ -30,9 +30,10 @@ class InvoiceFromNotesTest {
     private val clients = FakeClientRepository()
     private val products = FakeProductRepository()
     private val users = FakeUserRepository()
-    private val notes = FakeDeliveryNoteRepository(clients, products, users)
+    private val calculate = CalculateDocumentTotals()
+    private val notes = FakeDeliveryNoteRepository(clients, products, users, calculate)
     private fun repositoryWith(source: DeliveryNoteRepository) =
-        FakeInvoiceRepository(clients, products, users, CalculateDocumentTotals(), source)
+        FakeInvoiceRepository(clients, products, users, calculate, source)
 
     private val invoices = repositoryWith(notes)
     private val date = LocalDate.of(2026, 12, 22)
@@ -70,6 +71,10 @@ class InvoiceFromNotesTest {
         assertEquals(BigDecimal("8.88"), invoice.taxableBase)
         assertEquals(BigDecimal("0.54"), invoice.totalVat)
         assertEquals(BigDecimal("9.42"), invoice.total)
+        val noteTotals = listOf(first, second).map { requireNotNull(notes.getDeliveryNoteTotals(it.id)) }
+        assertEquals(invoice.taxableBase, noteTotals.sumOf { it.taxableBase })
+        assertEquals(invoice.totalVat, noteTotals.sumOf { it.totalVat })
+        assertEquals(invoice.total, noteTotals.sumOf { it.total })
         assertEquals(first, notes.getDeliveryNoteById(first.id))
         assertEquals(original, notes.getDeliveryNoteLines(first.id))
         assertEquals(product.stock, products.getProductById(1)?.stock)

@@ -24,9 +24,10 @@ class FakeInvoiceRepositoryTest {
     private fun repositoryWith(catalog: ProductRepository): FakeInvoiceRepository {
         val clients = FakeClientRepository()
         val users = FakeUserRepository()
+        val calculate = CalculateDocumentTotals()
         return FakeInvoiceRepository(
-            clients, catalog, users, CalculateDocumentTotals(),
-            FakeDeliveryNoteRepository(clients, catalog, users)
+            clients, catalog, users, calculate,
+            FakeDeliveryNoteRepository(clients, catalog, users, calculate)
         )
     }
 

@@ -6,6 +6,7 @@ import com.example.factugest.domain.model.DocumentLineInput
 import com.example.factugest.domain.model.Product
 import com.example.factugest.domain.model.ProductInput
 import com.example.factugest.domain.repository.ProductRepository
+import com.example.factugest.domain.usecase.CalculateDocumentTotals
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -22,7 +23,8 @@ class FakeDeliveryNoteRepositoryTest {
     private val clients = FakeClientRepository()
     private val products = FakeProductRepository()
     private val users = FakeUserRepository()
-    private val repository = FakeDeliveryNoteRepository(clients, products, users)
+    private val calculate = CalculateDocumentTotals()
+    private val repository = FakeDeliveryNoteRepository(clients, products, users, calculate)
     private val input = DeliveryNoteInput(
         clientId = 2,
         userId = 3,
@@ -52,6 +54,25 @@ class FakeDeliveryNoteRepositoryTest {
         assertTrue(lines.all { it.deliveryNoteId == first.id })
         assertEquals(input.lines, lines.map { DocumentLineInput(it.productId, it.quantity) })
         assertEquals(1, repository.getDeliveryNoteLines(second.id).single().lineNumber)
+    }
+
+    @Test
+    fun totalsUseStoredLinesAfterCatalogChanges() = runBlocking {
+        assertNull(repository.getDeliveryNoteTotals(999))
+        val note = repository.createDeliveryNote(input.copy(lines = listOf(
+            DocumentLineInput(1, BigDecimal("2.500")),
+            DocumentLineInput(10, BigDecimal("3"))
+        )))
+        val product = requireNotNull(products.getProductById(1))
+        products.updateProduct(1, ProductInput(
+            code = product.code, name = product.name, unit = product.unit,
+            price = BigDecimal("9.99"), vatRate = BigDecimal("21.00"), stock = product.stock
+        ))
+        val totals = requireNotNull(repository.getDeliveryNoteTotals(note.id))
+        assertEquals(BigDecimal("15.48"), totals.taxableBase)
+        assertEquals(BigDecimal("1.20"), totals.totalVat)
+        assertEquals(BigDecimal("16.68"), totals.total)
+        assertEquals(listOf(BigDecimal("4.00"), BigDecimal("10.00")), totals.vatBreakdown.map { it.vatRate })
     }
 
     @Test
@@ -109,7 +130,7 @@ class FakeDeliveryNoteRepositoryTest {
             override suspend fun getProductById(id: Int): Product? =
                 if (id == product.id) replacement else products.getProductById(id)
         }
-        val notes = FakeDeliveryNoteRepository(clients, catalog, users)
+        val notes = FakeDeliveryNoteRepository(clients, catalog, users, calculate)
         val invalid = listOf("-0.01", "0.001", "100000000").map {
             product.copy(price = BigDecimal(it))
         } + listOf("-0.01", "0.001", "1000").map {
