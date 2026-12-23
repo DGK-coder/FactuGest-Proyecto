@@ -4,6 +4,14 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
+// Material 3 no incluye un par de colores para avisos pendientes.
+internal data class PendingColors(val container: Color, val content: Color)
+
+internal val LightPendingColors = PendingColors(Color(0xFFFFE2A6), Color(0xFF593500))
+internal val DarkPendingColors = PendingColors(Color(0xFF603C00), Color(0xFFFFE2A6))
+
+internal data class SemanticTextColors(val selectedNavigation: Color, val errorMessage: Color)
+
 internal val LightColorScheme = lightColorScheme(
 
     // Colores principales
@@ -110,4 +118,14 @@ internal val DarkColorScheme = darkColorScheme(
     inverseSurface = Color(0xFFE2EDF4),
     inverseOnSurface = Color(0xFF25323A),
     inversePrimary = Color(0xFF006493)
+)
+
+// Solo se ajusta el texto. Los iconos y bordes conservan sus colores Material.
+internal val LightTextColors = SemanticTextColors(
+    selectedNavigation = LightColorScheme.secondary,
+    errorMessage = LightColorScheme.onErrorContainer
+)
+internal val DarkTextColors = SemanticTextColors(
+    selectedNavigation = DarkColorScheme.primary,
+    errorMessage = DarkColorScheme.error
 )
