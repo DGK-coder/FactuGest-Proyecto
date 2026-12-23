@@ -4,6 +4,12 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
+// Material 3 no incluye un par de colores para avisos pendientes.
+internal data class PendingColors(val container: Color, val content: Color)
+
+internal val LightPendingColors = PendingColors(Color(0xFFFFE2A6), Color(0xFF593500))
+internal val DarkPendingColors = PendingColors(Color(0xFF603C00), Color(0xFFFFE2A6))
+
 internal val LightColorScheme = lightColorScheme(
 
     // Colores principales

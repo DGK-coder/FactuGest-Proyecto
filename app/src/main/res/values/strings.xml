@@ -34,4 +34,19 @@
     <string name="invoice_cancelled">Anulada</string>
     <string name="delivery_note_issued">Emitido</string>
     <string name="delivery_note_cancelled">Anulado</string>
+
+    <string name="retry">Reintentar</string>
+    <string name="confirm">Confirmar</string>
+    <string name="empty_clients">Aún no hay clientes</string>
+    <string name="empty_clients_description">Añade tu primer cliente para empezar a facturar.</string>
+    <string name="add_client">Añadir cliente</string>
+    <string name="no_results">Sin resultados</string>
+    <string name="no_results_description">Prueba con otro nombre o código.</string>
+    <string name="load_error_title">No se han podido cargar los datos</string>
+    <string name="load_error_message">Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="save_changes_title">¿Guardar los cambios?</string>
+    <string name="save_changes_message">Se actualizarán los datos del cliente.</string>
+    <string name="discard_changes_title">¿Descartar los cambios?</string>
+    <string name="discard_changes_message">Perderás los cambios que no hayas guardado.</string>
+    <string name="discard">Descartar</string>
 </resources>
