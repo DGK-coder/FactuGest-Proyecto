@@ -49,4 +49,24 @@
     <string name="discard_changes_title">¿Descartar los cambios?</string>
     <string name="discard_changes_message">Perderás los cambios que no hayas guardado.</string>
     <string name="discard">Descartar</string>
+
+    <string name="quantity_label">Cantidad (%1$s)</string>
+    <string name="quantity_display">Cantidad: %1$s %2$s</string>
+    <string name="quantity_increase">Aumentar cantidad</string>
+    <string name="quantity_decrease">Disminuir cantidad</string>
+    <string name="quantity_plus" translatable="false">+</string>
+    <string name="quantity_minus" translatable="false">−</string>
+    <string name="quantity_required">Introduce una cantidad</string>
+    <string name="quantity_invalid">Usa un número con hasta tres decimales</string>
+    <string name="quantity_minimum">Cantidad mínima: %1$s %2$s</string>
+    <string name="line_amount">Importe sin IVA: %1$s</string>
+    <string name="line_remove">Retirar del borrador</string>
+    <string name="taxable_base">Base imponible</string>
+    <string name="vat_breakdown">IVA del %1$s sobre %2$s</string>
+    <string name="vat_total">Total de IVA</string>
+    <string name="document_total">Total</string>
+    <string name="note_available">Disponible para facturar</string>
+    <string name="note_unavailable">No disponible para facturar</string>
+    <string name="type_invoice">Factura</string>
+    <string name="type_delivery_note">Albarán</string>
 </resources>
