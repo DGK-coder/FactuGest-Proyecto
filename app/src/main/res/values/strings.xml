@@ -8,4 +8,15 @@
     <string name="invoices_placeholder">Aquí podrás consultar y gestionar tus facturas.</string>
     <string name="clients_placeholder">Aquí podrás consultar y gestionar tus clientes.</string>
     <string name="settings_placeholder">Aquí podrás configurar FactuGest.</string>
+
+    <string name="loading">Cargando</string>
+    <string name="search_hint">Buscar</string>
+    <string name="clear_search">Borrar búsqueda</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="see_all">Ver todos</string>
+    <string name="client_name">Nombre del cliente</string>
+    <string name="client_name_hint">Escribe el nombre</string>
+    <string name="client_name_required">Introduce un nombre</string>
+    <string name="search_clients">Buscar clientes</string>
 </resources>
