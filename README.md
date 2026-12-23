@@ -197,7 +197,7 @@ El proyecto se encuentra actualmente en desarrollo. Estoy implementando las dife
 - [x] Configuración del tema y estilos visuales.
 - [x] Organización de la arquitectura del proyecto.
 - [x] Creación de los modelos de datos.
-- [ ] Implementación de repositorios con datos de prueba.
+- [x] Implementación de repositorios con datos de prueba.
 - [ ] Desarrollo de componentes reutilizables.
 - [ ] Finalización de la navegación.
 - [ ] Gestión de clientes.
