@@ -7,6 +7,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 
 internal val LocalPendingColors = staticCompositionLocalOf { LightPendingColors }
+internal val LocalTextColors = staticCompositionLocalOf { LightTextColors }
 
 @Composable
 fun FactuGestTheme(
@@ -20,7 +21,10 @@ fun FactuGestTheme(
     }
 
     val pendingColors = if (darkTheme) DarkPendingColors else LightPendingColors
-    CompositionLocalProvider(LocalPendingColors provides pendingColors) {
+    CompositionLocalProvider(
+        LocalPendingColors provides pendingColors,
+        LocalTextColors provides if (darkTheme) DarkTextColors else LightTextColors
+    ) {
         MaterialTheme(
             colorScheme = colorScheme,
             typography = Typography,

@@ -43,10 +43,14 @@ fun QuantitySelector(
     step: BigDecimal = BigDecimal.ONE,
     minimum: BigDecimal = DefaultMinimumQuantity,
     enabled: Boolean = true,
+    maximum: BigDecimal? = null,
     onValidityChange: (Boolean) -> Unit = {}
 ) {
     require(step.signum() > 0 && step.stripTrailingZeros().scale() <= 3)
     require(minimum.signum() >= 0 && minimum.stripTrailingZeros().scale() <= 3)
+    require(maximum == null || (maximum >= minimum && maximum.stripTrailingZeros().scale() <= 3))
+
+    fun exceedsMaximum(number: BigDecimal) = maximum != null && number > maximum
 
     // El borrador conserva el campo vacío, la coma final y los ceros al escribir.
     var draft by rememberSaveable { mutableStateOf<String?>(null) }
@@ -60,13 +64,16 @@ fun QuantitySelector(
         text.isEmpty() -> stringResource(R.string.quantity_required)
         parsed == null -> stringResource(R.string.quantity_invalid)
         parsed < minimum -> stringResource(R.string.quantity_minimum, minimum.formatStock(), unit)
+        maximum != null && parsed > maximum ->
+            stringResource(R.string.quantity_maximum, maximum.formatStock(), unit)
         else -> null
     }
     LaunchedEffect(error == null) { onValidityChange(error == null) }
 
     fun changeBy(delta: BigDecimal) {
-        draft = null
         val next = (value + delta).max(minimum)
+        if (exceedsMaximum(next)) return
+        draft = null
         onValueChange(next.setScale(next.scale().coerceIn(0, 3)))
     }
 
@@ -86,7 +93,7 @@ fun QuantitySelector(
             onValueChange = { input ->
                 draft = input
                 val number = parseQuantity(input)
-                draftValue = number?.takeIf { it >= minimum } ?: value
+                draftValue = number?.takeIf { it >= minimum && !exceedsMaximum(it) } ?: value
                 if (draftValue.compareTo(value) != 0) onValueChange(draftValue)
             },
             modifier = Modifier.weight(1f),
@@ -99,7 +106,7 @@ fun QuantitySelector(
         QuantityButton(
             symbol = stringResource(R.string.quantity_plus),
             description = stringResource(R.string.quantity_increase),
-            enabled = enabled && error == null,
+            enabled = enabled && error == null && !exceedsMaximum(value + step),
             onClick = { changeBy(step) }
         )
     }

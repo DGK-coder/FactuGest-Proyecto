@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.factugest.R
 import com.example.factugest.ui.navigation.FactuGestDestination
+import com.example.factugest.ui.theme.LocalTextColors
 
 @Composable
 fun FactuGestBottomBar(
@@ -53,7 +54,7 @@ fun FactuGestBottomBar(
                 colors = NavigationBarItemDefaults.colors(
                     indicatorColor = Color.Transparent,
                     selectedIconColor = colors.primary,
-                    selectedTextColor = colors.primary,
+                    selectedTextColor = LocalTextColors.current.selectedNavigation,
                     unselectedIconColor = colors.onSurfaceVariant,
                     unselectedTextColor = colors.onSurfaceVariant
                 )

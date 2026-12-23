@@ -17,6 +17,9 @@ import com.example.factugest.util.formatStock
 import com.example.factugest.util.formatVat
 import java.math.BigDecimal
 
+// DECIMAL(10,3) admite siete cifras enteras y tres decimales.
+private val MaximumLineQuantity = BigDecimal("9999999.999")
+
 @Composable
 fun DocumentLineCard(
     productName: String,
@@ -48,6 +51,7 @@ fun DocumentLineCard(
                     unit = unit,
                     step = step,
                     minimum = minimum,
+                    maximum = MaximumLineQuantity,
                     onValidityChange = onValidityChange
                 )
             } else {

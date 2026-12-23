@@ -60,6 +60,7 @@
     <string name="quantity_required">Introduce una cantidad</string>
     <string name="quantity_invalid">Usa un número con hasta tres decimales</string>
     <string name="quantity_minimum">Cantidad mínima: %1$s %2$s</string>
+    <string name="quantity_maximum">Cantidad máxima: %1$s %2$s</string>
     <string name="line_amount">Importe sin IVA: %1$s</string>
     <string name="line_remove">Retirar del borrador</string>
     <string name="taxable_base">Base imponible</string>

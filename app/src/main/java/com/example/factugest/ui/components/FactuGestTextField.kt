@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.VisualTransformation
+import com.example.factugest.ui.theme.LocalTextColors
 
 @Composable
 fun FactuGestTextField(
@@ -36,7 +37,15 @@ fun FactuGestTextField(
         label = label?.let { { Text(it) } },
         placeholder = placeholder?.let { { Text(it, style = MaterialTheme.typography.bodyMedium) } },
         isError = isError,
-        supportingText = message?.let { { Text(it, style = MaterialTheme.typography.bodySmall) } },
+        supportingText = message?.let { errorText ->
+            {
+                Text(
+                    text = errorText,
+                    color = LocalTextColors.current.errorMessage,
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+        },
         enabled = enabled,
         readOnly = readOnly,
         keyboardOptions = keyboardOptions,
