@@ -81,6 +81,11 @@ app/src/main/java/com/example/factugest/
 │
 ├── data/
 │   ├── fake/
+│   │   ├── FakeClientRepository.kt
+│   │   ├── FakeProductRepository.kt
+│   │   ├── FakeUserRepository.kt
+│   │   ├── FakeDeliveryNoteRepository.kt
+│   │   └── FakeInvoiceRepository.kt
 │   ├── local/
 │   ├── mapper/
 │   ├── remote/
@@ -89,19 +94,39 @@ app/src/main/java/com/example/factugest/
 ├── domain/
 │   ├── model/
 │   │   ├── Client.kt
+│   │   ├── ClientInput.kt
 │   │   ├── Product.kt
+│   │   ├── ProductInput.kt
 │   │   ├── User.kt
+│   │   ├── UserInput.kt
 │   │   ├── UserRole.kt
 │   │   ├── Invoice.kt
+│   │   ├── InvoiceInput.kt
 │   │   ├── InvoiceLine.kt
 │   │   ├── InvoiceStatus.kt
+│   │   ├── InvoiceFromNotesInput.kt
 │   │   ├── DeliveryNote.kt
+│   │   ├── DeliveryNoteInput.kt
 │   │   ├── DeliveryNoteLine.kt
 │   │   ├── DeliveryNoteStatus.kt
 │   │   ├── InvoiceDeliveryNote.kt
-│   │   └── DocumentType.kt
+│   │   ├── DocumentType.kt
+│   │   ├── DocumentLineInput.kt
+│   │   ├── DocumentTotals.kt
+│   │   └── VatBreakdown.kt
+│   │
 │   ├── repository/
-│   └── usecase/
+│   │   ├── ClientRepository.kt
+│   │   ├── ProductRepository.kt
+│   │   ├── UserRepository.kt
+│   │   ├── DeliveryNoteRepository.kt
+│   │   └── InvoiceRepository.kt
+│   │
+│   ├── usecase/
+│   │   └── CalculateDocumentTotals.kt
+│   │
+│   └── validation/
+│       └── DecimalValidator.kt
 │
 ├── ui/
 │   ├── components/
@@ -197,7 +222,7 @@ El proyecto se encuentra actualmente en desarrollo. Estoy implementando las dife
 - [x] Configuración del tema y estilos visuales.
 - [x] Organización de la arquitectura del proyecto.
 - [x] Creación de los modelos de datos.
-- [ ] Implementación de repositorios con datos de prueba.
+- [x] Implementación de repositorios con datos de prueba.
 - [ ] Desarrollo de componentes reutilizables.
 - [ ] Finalización de la navegación.
 - [ ] Gestión de clientes.
